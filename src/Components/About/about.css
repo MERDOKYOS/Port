@@ -1,142 +1,246 @@
-.about-container {
-  margin: 50px auto;
-  display: flex;
+.about-section {
+  --about-night: #02110c;
+  --about-forest: #1a422f;
+  --about-cream: #f3ebd6;
+  --about-muted: #b7c2b8;
+  position: relative;
+  padding: clamp(88px, 11vw, 138px) 0;
+  background:
+    radial-gradient(ellipse at 12% 18%, rgb(26 66 47 / 26%), transparent 36%),
+    var(--about-night);
+  color: var(--about-cream);
 }
 
-.about-left {
-  width: 40%;
-  padding: 10px;
-  margin: 15px 50px;
-  line-height: 50px;
+.about-shell {
+  width: min(1160px, calc(100% - 96px));
+  margin: 0 auto;
 }
 
-.about-left h1 {
-  text-align: start;
-  margin-bottom: 10px;
-}
-
-.about-right {
-  width: 450px;
-  margin: 30px 70px;
-  padding: 30px;
-  font-family: "Poppins", sans-serif;
-}
-.tab-con {
-  display: flex;
-  justify-content: space-around;
-  margin-bottom: 20px;
-}
-
-.tabs {
-  flex: 1;
-  padding: 12px 0px;
-  margin: 0px 5px;
-  margin-top: 10px;
-  border: none;
-  border-radius: 20px;
-  font-size: 16px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: 0.3s;
-}
-
-.tabs.active {
-  background-color: #08335497;
-  color: rgb(255, 255, 255);
-}
-
-.skill-con {
-  display: none;
-}
-
-.skill-con.active {
-  display: block;
-}
-
-.skill-item {
-  margin: 15px 0px;
-}
-
-.fade {
-  animation: fadeEffect 0.7s ease-in-out;
-}
-
-.skill-item > span,
-.skill-item > p {
-  font-size: 15px;
-  font-weight: 600;
-}
-
-.progress {
-  background-color: #dcd5d5;
-  height: 10px;
-  width: 100%;
-  border-radius: 20px;
-  margin-top: 8px;
+.about-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
   overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
 }
 
-.progress div {
-  height: 100%;
-  border-radius: 20px;
-  background-color: #00000097;
-  animation: fillBar 1.2s ease;
+.about-intro {
+  display: grid;
+  max-width: 900px;
+  grid-template-columns: minmax(210px, 0.75fr) minmax(0, 1.25fr);
+  align-items: center;
+  gap: clamp(40px, 8vw, 100px);
+  margin: 0 auto;
 }
 
-@keyframes fadeEffect {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.about-photo-placeholder {
+  position: relative;
+  width: min(100%, 300px);
+  overflow: hidden;
+  aspect-ratio: 0.84;
+  justify-self: center;
+  border: 1px solid rgb(243 235 214 / 32%);
+  border-radius: 46% 46% 4px 4px;
+  background:
+    radial-gradient(ellipse at 50% 40%, rgb(243 235 214 / 7%), transparent 50%),
+    var(--about-forest);
 }
 
-@keyframes fillBar {
-  from {
-    width: 0;
-  }
+.about-photo-placeholder::before,
+.about-photo-placeholder span {
+  position: absolute;
+  left: 50%;
+  background: rgb(243 235 214 / 12%);
+  transform: translateX(-50%);
 }
 
-.card {
-  background: #c6c1c1;
-  border-radius: 20px;
-  padding: 25px;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
-  border-top: 5px solid #9ea2a5;
-  transition: transform 0.3s, box-shadow 0.3s;
-  margin: 70px auto;
-  gap: 20px;
-  flex: 1 1 30%;
-  min-height: 300px;
+.about-photo-placeholder::before {
+  top: 24%;
+  width: 26%;
+  aspect-ratio: 1;
+  border-radius: 50%;
 }
 
-.service-box > .card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+.about-photo-placeholder span {
+  bottom: -5%;
+  width: 70%;
+  height: 43%;
+  border-radius: 50% 50% 0 0;
 }
 
-.capital {
-  font-size: 16px;
+.about-summary {
+  max-width: 550px;
+}
+
+.about-summary-label {
+  margin: 0 0 17px;
+  color: #c4cfbf;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.17em;
   text-transform: uppercase;
 }
 
-.card h3 {
-  margin-bottom: 15px;
-  font-size: 1.5rem;
-  color: #434d57;
+.about-summary > p:last-child {
+  margin: 0;
+  color: var(--about-muted);
+  font-size: clamp(18px, 2.2vw, 24px);
+  line-height: 1.7;
 }
 
-.card p {
-  margin: 8px 0;
-  font-size: 1rem;
-  color: #5c5656;
-  line-height: 1.6;
+.about-summary strong {
+  color: var(--about-cream);
+  font-weight: 600;
 }
 
-.percent {
-  float: right;
-  font-weight: bold;
+.about-story {
+  display: grid;
+  max-width: 900px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: clamp(48px, 7vw, 82px) auto 0;
+}
+
+.about-intro,
+.about-card {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 650ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 650ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.about-section.is-visible .about-intro,
+.about-section.is-visible .about-card {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.about-section.is-visible .about-card:nth-child(1) {
+  transition-delay: 120ms;
+}
+
+.about-section.is-visible .about-card:nth-child(2) {
+  transition-delay: 240ms;
+}
+
+.about-card {
+  min-height: 200px;
+  padding: clamp(24px, 3.2vw, 34px);
+  border: 1px solid rgb(243 235 214 / 14%);
+  background: rgb(26 66 47 / 22%);
+  transition:
+    opacity 650ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 650ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    border-color 220ms ease,
+    background-color 220ms ease;
+}
+
+.about-card:hover {
+  border-color: rgb(243 235 214 / 38%);
+  background: rgb(26 66 47 / 34%);
+}
+
+.about-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.about-card-number {
+  color: #c4cfbf;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+
+.about-card-rule {
+  width: 38px;
+  height: 1px;
+  background: rgb(243 235 214 / 36%);
+}
+
+.about-card h3 {
+  margin: 26px 0 10px;
+  font-family: "Manrope", sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.about-card p {
+  max-width: 490px;
+  margin: 0;
+  color: var(--about-muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+@media (max-width: 800px) {
+  .about-shell {
+    width: min(100% - 56px, 700px);
+  }
+
+  .about-intro,
+  .about-story {
+    max-width: 700px;
+  }
+
+  .about-intro {
+    gap: 38px;
+  }
+}
+
+@media (max-width: 560px) {
+  .about-section {
+    padding: 76px 0;
+  }
+
+  .about-shell {
+    width: calc(100% - 40px);
+  }
+
+  .about-intro {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .about-photo-placeholder {
+    width: min(72%, 250px);
+  }
+
+  .about-summary-label {
+    margin-bottom: 12px;
+    font-size: 10px;
+  }
+
+  .about-summary > p:last-child {
+    font-size: 18px;
+  }
+
+  .about-story {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-top: 40px;
+  }
+
+  .about-card {
+    min-height: 0;
+    padding: 24px;
+  }
+
+  .about-card h3 {
+    margin-top: 21px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-intro,
+  .about-card {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }
