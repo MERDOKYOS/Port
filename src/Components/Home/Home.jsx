@@ -26,13 +26,14 @@ const Home = () => {
       <header className="site-header">
         <a className="brand" href="#hero" aria-label="Merdokyos Semeneh, home">
           <span className="brand-mark">MS</span>
-          <span className="brand-name">Merdokyos Semeneh</span>
         </a>
 
         <button
           className={`menu-toggle${isMenuOpen ? " is-open" : ""}`}
           type="button"
-          aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-label={
+            isMenuOpen ? "Close navigation menu" : "Open navigation menu"
+          }
           aria-expanded={isMenuOpen}
           aria-controls="primary-navigation"
           onClick={() => setIsMenuOpen((open) => !open)}
@@ -56,6 +57,9 @@ const Home = () => {
           <a className="nav-link" href="#project" onClick={closeMenu}>
             Projects
           </a>
+          <a className="nav-link" href="#project" onClick={closeMenu}>
+            Services
+          </a>
           <a className="nav-link" href="#contact" onClick={closeMenu}>
             Contact
           </a>
@@ -63,11 +67,15 @@ const Home = () => {
       </header>
 
       <main>
-        <section className="hero-section" id="hero" aria-labelledby="hero-title">
+        <section
+          className="hero-section"
+          id="hero"
+          aria-labelledby="hero-title"
+        >
           <div className="hero-copy">
             <p className="eyebrow">
               <span className="eyebrow-line" aria-hidden="true" />
-              Developer portfolio
+              MERDEFOLIO
             </p>
             <h1 id="hero-title">
               Thoughtful design.
@@ -84,7 +92,11 @@ const Home = () => {
                 Explore my work
                 <span className="button-arrow" aria-hidden="true" />
               </a>
-              <a className="button button-secondary" href="/Merdokyos-Semeneh-CV.pdf" download>
+              <a
+                className="button button-secondary"
+                href="/Merdokyos-Semeneh-CV.pdf"
+                download
+              >
                 Download CV
                 <span className="download-icon" aria-hidden="true" />
               </a>
@@ -106,8 +118,14 @@ const Home = () => {
               <span className="caption-dot" aria-hidden="true" />
               <span>Web development &amp; design</span>
             </div>
-            <span className="visual-accent visual-accent-top" aria-hidden="true" />
-            <span className="visual-accent visual-accent-bottom" aria-hidden="true" />
+            <span
+              className="visual-accent visual-accent-top"
+              aria-hidden="true"
+            />
+            <span
+              className="visual-accent visual-accent-bottom"
+              aria-hidden="true"
+            />
           </div>
         </section>
       </main>

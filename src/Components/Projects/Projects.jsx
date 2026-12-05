@@ -4,18 +4,24 @@ const projects = [
   {
     title: "Project One",
     image: "https://picsum.photos/seed/portfolio-project-01/1200/800",
+    githubUrl: "",
+    demoUrl: "",
     description:
       "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc vitae sem at justo feugiat tincidunt. Integer feugiat, neque sed gravida interdum, arcu nisi placerat erat.",
   },
   {
     title: "Project Two",
     image: "https://picsum.photos/seed/portfolio-project-02/1200/800",
+    githubUrl: "",
+    demoUrl: "",
     description:
       "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent commodo, arcu a sodales blandit, ligula nibh luctus justo, vitae tempus erat lorem non urna.",
   },
   {
     title: "Project Three",
     image: "https://picsum.photos/seed/portfolio-project-03/1200/800",
+    githubUrl: "",
+    demoUrl: "",
     description:
       "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec non turpis sed erat porttitor malesuada. Sed euismod, lorem id ultrices tristique, justo metus.",
   },
@@ -50,28 +56,67 @@ const Projects = () => {
             aria-label="Project previews"
           >
             {projects.map((project, index) => (
-              <button
-                className={`project-preview${selectedProjectIndex === index ? " is-selected" : ""}`}
+              <article
+                className={`project-tile${selectedProjectIndex === index ? " is-selected" : ""}`}
                 key={project.title}
-                type="button"
-                aria-label={`Show ${project.title}`}
-                aria-pressed={selectedProjectIndex === index}
-                aria-controls="project-details"
-                onClick={() => setSelectedProjectIndex(index)}
               >
-                <img
-                  src={project.image}
-                  alt=""
-                  loading={index === 0 ? "eager" : "lazy"}
-                  referrerPolicy="no-referrer"
-                />
-                <span className="project-preview-shade" aria-hidden="true" />
-                <span className="project-preview-label">
-                  <span>{`0${index + 1}`}</span>
-                  {project.title}
-                </span>
-                <span className="project-preview-indicator" aria-hidden="true" />
-              </button>
+                <button
+                  className="project-preview"
+                  type="button"
+                  aria-label={`Show ${project.title}`}
+                  aria-pressed={selectedProjectIndex === index}
+                  aria-controls="project-details"
+                  onClick={() => setSelectedProjectIndex(index)}
+                >
+                  <img
+                    src={project.image}
+                    alt=""
+                    loading={index === 0 ? "eager" : "lazy"}
+                    referrerPolicy="no-referrer"
+                  />
+                  <span className="project-preview-shade" aria-hidden="true" />
+                  <span className="project-preview-label">
+                    <span>{`0${index + 1}`}</span>
+                    {project.title}
+                  </span>
+                  <span
+                    className="project-preview-indicator"
+                    aria-hidden="true"
+                  />
+                </button>
+                <div
+                  className="project-actions"
+                  aria-label={`${project.title} links`}
+                >
+                  {[
+                    { label: "GitHub", url: project.githubUrl },
+                    { label: "Live Demo", url: project.demoUrl },
+                  ].map(({ label, url }) =>
+                    url ? (
+                      <a
+                        className="project-action"
+                        href={url}
+                        key={label}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        {label}
+                        <span aria-hidden="true">↗</span>
+                      </a>
+                    ) : (
+                      <span
+                        className="project-action is-unavailable"
+                        key={label}
+                        aria-disabled="true"
+                        title={`Add the ${label} URL to this project in Projects.jsx`}
+                      >
+                        {label}
+                        <span aria-hidden="true">↗</span>
+                      </span>
+                    ),
+                  )}
+                </div>
+              </article>
             ))}
           </div>
 
