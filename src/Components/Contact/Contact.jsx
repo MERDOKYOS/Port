@@ -1,3 +1,5 @@
+import { useEffect, useRef, useState } from "react";
+
 const contactDetails = [
   {
     label: "Call me",
@@ -20,20 +22,51 @@ const contactDetails = [
 ];
 
 const socialLinks = [
-  { label: "Telegram", href: "https://t.me/MERDOKYOS_S" },
-  { label: "GitHub", href: "https://github.com/MERDOKYOS/" },
+  {
+    label: "Telegram",
+    href: "https://t.me/MERDOKYOS_S",
+    icon: "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/telegram.svg",
+  },
+  {
+    label: "GitHub",
+    href: "https://github.com/MERDOKYOS/",
+    icon: "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/github.svg",
+  },
   {
     label: "LinkedIn",
     href: "https://www.linkedin.com/in/merdokyos-sm-b76a8a341/",
+    icon: "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/linkedin.svg",
   },
 ];
 
 const Contact = () => {
+  const sectionRef = useRef(null);
+  const [isVisible, setIsVisible] = useState(
+    () => typeof IntersectionObserver === "undefined",
+  );
+
+  useEffect(() => {
+    const section = sectionRef.current;
+
+    if (!section || !("IntersectionObserver" in window)) {
+      return undefined;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => setIsVisible(entry.isIntersecting),
+      { threshold: 0.08 },
+    );
+
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <section
-      className="contact-section"
+      className={`contact-section${isVisible ? " is-visible" : ""}`}
       id="contact"
       aria-labelledby="contact-title"
+      ref={sectionRef}
     >
       <div className="contact-shell">
         <header className="contact-heading">
@@ -98,6 +131,8 @@ const Contact = () => {
             </form>
           </div>
 
+          <span className="contact-divider" aria-hidden="true" />
+
           <aside className="contact-info-panel">
             <div className="contact-panel-heading">
               <span className="contact-panel-index">02 / DETAILS</span>
@@ -135,13 +170,13 @@ const Contact = () => {
               <div className="contact-social-links">
                 {socialLinks.map((social) => (
                   <a
+                    aria-label={social.label}
                     href={social.href}
                     key={social.label}
                     target="_blank"
                     rel="noreferrer"
                   >
-                    {social.label}
-                    <span aria-hidden="true">↗</span>
+                    <img src={social.icon} alt="" loading="lazy" />
                   </a>
                 ))}
               </div>

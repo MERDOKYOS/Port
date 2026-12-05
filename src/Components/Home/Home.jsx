@@ -1,8 +1,17 @@
 import { useEffect, useState } from "react";
 import hero from "../../assets/images/merde.png";
 
+const navigationLinks = [
+  { label: "Home", sectionId: "hero" },
+  { label: "About", sectionId: "about" },
+  { label: "Projects", sectionId: "project" },
+  { label: "Services", sectionId: "services" },
+  { label: "Contact", sectionId: "contact" },
+];
+
 const Home = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("hero");
 
   useEffect(() => {
     if (!isMenuOpen) {
@@ -19,10 +28,45 @@ const Home = () => {
     return () => document.removeEventListener("keydown", handleKeyDown);
   }, [isMenuOpen]);
 
+  useEffect(() => {
+    const sections = navigationLinks
+      .map(({ sectionId }) => document.getElementById(sectionId))
+      .filter(Boolean);
+
+    if (!("IntersectionObserver" in window) || sections.length === 0) {
+      return undefined;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visibleSections = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort(
+            (first, second) =>
+              first.boundingClientRect.top - second.boundingClientRect.top,
+          );
+        const currentSection = visibleSections[0];
+
+        if (currentSection) {
+          setActiveSection(currentSection.target.id);
+        }
+      },
+      { rootMargin: "-30% 0px -65% 0px" },
+    );
+
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
+
   const closeMenu = () => setIsMenuOpen(false);
 
+  const handleNavigation = (sectionId) => {
+    setActiveSection(sectionId);
+    closeMenu();
+  };
+
   return (
-    <div className="portfolio-home">
+    <>
       <header className="site-header">
         <a className="brand" href="#hero" aria-label="Merdokyos Semeneh, home">
           <span className="brand-mark">MS</span>
@@ -48,24 +92,23 @@ const Home = () => {
           id="primary-navigation"
           aria-label="Main navigation"
         >
-          <a className="nav-link is-current" href="#hero" onClick={closeMenu}>
-            Home
-          </a>
-          <a className="nav-link" href="#about" onClick={closeMenu}>
-            About
-          </a>
-          <a className="nav-link" href="#project" onClick={closeMenu}>
-            Projects
-          </a>
-          <a className="nav-link" href="#project" onClick={closeMenu}>
-            Services
-          </a>
-          <a className="nav-link" href="#contact" onClick={closeMenu}>
-            Contact
-          </a>
+          {navigationLinks.map(({ label, sectionId }) => (
+            <a
+              className={`nav-link${activeSection === sectionId ? " is-current" : ""}`}
+              href={`#${sectionId}`}
+              key={sectionId}
+              aria-current={
+                activeSection === sectionId ? "location" : undefined
+              }
+              onClick={() => handleNavigation(sectionId)}
+            >
+              {label}
+            </a>
+          ))}
         </nav>
       </header>
 
+      <div className="portfolio-home">
       <main>
         <section
           className="hero-section"
@@ -129,7 +172,8 @@ const Home = () => {
           </div>
         </section>
       </main>
-    </div>
+      </div>
+    </>
   );
 };
 

@@ -61,26 +61,71 @@
 }
 
 .contact-layout {
+  position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(310px, 0.82fr);
+  grid-template-columns: minmax(0, 1.08fr) 1px minmax(0, 0.92fr);
   align-items: stretch;
-  gap: 18px;
+  gap: clamp(30px, 4vw, 56px);
 }
 
+.contact-heading,
 .contact-form-panel,
 .contact-info-panel {
-  border: 1px solid rgb(243 235 214 / 15%);
-  background: rgb(26 66 47 / 22%);
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 650ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 650ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.contact-section.is-visible .contact-heading,
+.contact-section.is-visible .contact-form-panel,
+.contact-section.is-visible .contact-info-panel {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.contact-section.is-visible .contact-form-panel {
+  transition-delay: 100ms;
+}
+
+.contact-section.is-visible .contact-info-panel {
+  transition-delay: 200ms;
+}
+
+.contact-divider {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  min-height: 100%;
+  background: rgb(243 235 214 / 15%);
+}
+
+.contact-divider::after {
+  position: absolute;
+  top: -25%;
+  left: 0;
+  width: 100%;
+  height: 24%;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgb(243 235 214 / 88%),
+    transparent
+  );
+  box-shadow: 0 0 12px rgb(243 235 214 / 38%);
+  content: "";
+  animation: contact-divider-flow 3.2s ease-in-out infinite;
 }
 
 .contact-form-panel {
-  padding: clamp(26px, 4vw, 44px);
+  padding: 0;
 }
 
 .contact-info-panel {
   display: flex;
   flex-direction: column;
-  padding: clamp(26px, 4vw, 40px);
+  padding: 0;
 }
 
 .contact-panel-index {
@@ -281,29 +326,57 @@
 .contact-social-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 10px;
 }
 
 .contact-social-links a {
-  display: inline-flex;
-  min-height: 36px;
+  display: grid;
+  width: 42px;
+  height: 42px;
   align-items: center;
-  gap: 8px;
-  padding: 0 12px;
+  justify-items: center;
   border: 1px solid rgb(243 235 214 / 22%);
-  color: var(--contact-muted);
-  font-size: 11px;
-  text-decoration: none;
+  border-radius: 50%;
+  background: rgb(26 66 47 / 18%);
   transition:
     border-color 180ms ease,
-    color 180ms ease,
-    background-color 180ms ease;
+    background-color 180ms ease,
+    transform 180ms ease;
+}
+
+.contact-social-links img {
+  display: block;
+  width: 17px;
+  height: 17px;
+  filter: brightness(0) invert(1);
+  opacity: 0.9;
+  transition:
+    filter 180ms ease,
+    opacity 180ms ease,
+    transform 180ms ease;
 }
 
 .contact-social-links a:hover {
+  transform: translateY(-3px);
   border-color: rgb(243 235 214 / 55%);
-  background: rgb(243 235 214 / 6%);
-  color: var(--contact-cream);
+  background: var(--contact-cream);
+}
+
+.contact-social-links a:hover img {
+  filter: none;
+  opacity: 1;
+  transform: scale(1.05);
+}
+
+@keyframes contact-divider-flow {
+  0% {
+    transform: translateY(0);
+  }
+
+  75%,
+  100% {
+    transform: translateY(560%);
+  }
 }
 
 .contact-section a:focus-visible,
@@ -318,11 +391,39 @@
   }
 
   .contact-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 30px;
   }
 
-  .contact-info-panel {
-    min-height: 470px;
+  .contact-divider {
+    width: 100%;
+    min-height: 1px;
+    height: 1px;
+  }
+
+  .contact-divider::after {
+    top: 0;
+    left: -25%;
+    width: 24%;
+    height: 100%;
+    background: linear-gradient(
+      to right,
+      transparent,
+      rgb(243 235 214 / 88%),
+      transparent
+    );
+    animation-name: contact-divider-flow-horizontal;
+  }
+}
+
+@keyframes contact-divider-flow-horizontal {
+  0% {
+    transform: translateX(0);
+  }
+
+  75%,
+  100% {
+    transform: translateX(560%);
   }
 }
 
@@ -341,15 +442,6 @@
 
   .contact-heading > p:last-child {
     font-size: 15px;
-  }
-
-  .contact-form-panel,
-  .contact-info-panel {
-    padding: 24px 20px;
-  }
-
-  .contact-info-panel {
-    min-height: 0;
   }
 
   .contact-detail {
@@ -376,7 +468,15 @@
   .contact-section *,
   .contact-section *::before,
   .contact-section *::after {
+    animation: none !important;
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .contact-heading,
+  .contact-form-panel,
+  .contact-info-panel {
+    opacity: 1;
+    transform: none;
   }
 }
