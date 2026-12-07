@@ -6,7 +6,7 @@
   position: relative;
   padding: clamp(88px, 11vw, 138px) 0;
   background:
-    url("../../assets/images/abstract-hexagons.svg") left center / cover no-repeat,
+    url("../../assets/images/abstract-hexagons-about.svg") left center / cover no-repeat,
     radial-gradient(ellipse at 12% 18%, rgb(var(--theme-accent-rgb) / 26%), transparent 36%),
     var(--about-night);
   color: var(--about-cream);

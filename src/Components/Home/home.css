@@ -15,6 +15,8 @@
   --theme-accent-rgb: 26 66 47;
   --theme-glow: rgb(26 66 47 / 24%);
   --theme-surface: rgb(26 66 47 / 22%);
+  --theme-eyebrow-glow: rgb(243 235 214 / 58%);
+  --theme-eyebrow-glow-soft: rgb(243 235 214 / 28%);
   --theme-abstract-fill: rgb(26 66 47 / 76%);
   --theme-abstract-soft: rgb(26 66 47 / 48%);
   --theme-abstract-line: rgb(243 235 214 / 16%);
@@ -47,6 +49,8 @@
   --theme-accent-rgb: 220 231 216;
   --theme-glow: rgb(26 66 47 / 9%);
   --theme-surface: rgb(26 66 47 / 8%);
+  --theme-eyebrow-glow: rgb(26 66 47 / 48%);
+  --theme-eyebrow-glow-soft: rgb(26 66 47 / 24%);
   --theme-abstract-fill: rgb(26 66 47 / 34%);
   --theme-abstract-soft: rgb(26 66 47 / 18%);
   --theme-abstract-line: rgb(2 17 12 / 15%);
@@ -301,20 +305,20 @@ a:focus-visible {
 .eyebrow {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin: 0 0 26px;
+  gap: 16px;
+  margin: 0;
+  margin-bottom: 50px ;
+  margin-top: 90px;
   color: var(--theme-muted-strong);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.19em;
   text-transform: uppercase;
+  text-shadow:
+    0 0 10px var(--theme-eyebrow-glow),
+    0 0 24px var(--theme-eyebrow-glow-soft);
 }
 
-.eyebrow-line {
-  width: 34px;
-  height: 1px;
-  background: var(--color-cream);
-}
 
 .hero-copy h1 {
   margin: 0;
@@ -730,7 +734,7 @@ a:focus-visible {
 
   .eyebrow {
     margin-bottom: 20px;
-    font-size: 10px;
+    font-size: 12px;
   }
 
   .hero-copy h1 {

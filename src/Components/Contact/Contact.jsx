@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-
+import { useForm } from "@formspree/react";
 const contactDetails = [
   {
     label: "Call me",
@@ -40,6 +40,7 @@ const socialLinks = [
 ];
 
 const Contact = () => {
+  const [state, handleSubmit, reset] = useForm("xqpbkvdp");
   const sectionRef = useRef(null);
   const [isVisible, setIsVisible] = useState(
     () => typeof IntersectionObserver === "undefined",
@@ -91,44 +92,82 @@ const Contact = () => {
               <p>Fill in the form and tell me what&apos;s on your mind.</p>
             </div>
 
-            <form className="contact-form" action="">
-              <div className="contact-field">
-                <label htmlFor="contact-name">Your name</label>
-                <input
-                  id="contact-name"
-                  name="name"
-                  type="text"
-                  autoComplete="name"
-                  placeholder="Name"
-                  required
-                />
+            {state.succeeded ? (
+              <div
+                className="contact-form-feedback is-success"
+                role="status"
+                aria-live="polite"
+              >
+                <span className="contact-form-feedback-label">
+                  Message received
+                </span>
+                <h3>Message sent successfully!</h3>
+                <p>
+                  Thank you for reaching out. I&apos;ll get back to you soon.
+                </p>
+                <button
+                  className="contact-submit"
+                  type="button"
+                  onClick={reset}
+                >
+                  Send another message
+                  <span aria-hidden="true">-&gt;</span>
+                </button>
               </div>
-              <div className="contact-field">
-                <label htmlFor="contact-email">Email address</label>
-                <input
-                  id="contact-email"
-                  name="email"
-                  type="email"
-                  autoComplete="email"
-                  placeholder="you@example.com"
-                  required
-                />
-              </div>
-              <div className="contact-field">
-                <label htmlFor="contact-message">Your message</label>
-                <textarea
-                  id="contact-message"
-                  name="message"
-                  rows="5"
-                  placeholder="Tell me a little about it..."
-                  required
-                />
-              </div>
-              <button className="contact-submit" type="submit">
-                Send message
-                <span aria-hidden="true">-&gt;</span>
-              </button>
-            </form>
+            ) : (
+              <>
+                {state.errors && (
+                  <p
+                    className="contact-form-feedback is-error"
+                    role="alert"
+                  >
+                    Something went wrong. Please try again.
+                  </p>
+                )}
+                <form onSubmit={handleSubmit} className="contact-form">
+                  <div className="contact-field">
+                    <label htmlFor="contact-name">Your name</label>
+                    <input
+                      id="contact-name"
+                      name="name"
+                      type="text"
+                      autoComplete="name"
+                      placeholder="Name"
+                      required
+                    />
+                  </div>
+                  <div className="contact-field">
+                    <label htmlFor="contact-email">Email address</label>
+                    <input
+                      id="contact-email"
+                      name="email"
+                      type="email"
+                      autoComplete="email"
+                      placeholder="you@example.com"
+                      required
+                    />
+                  </div>
+                  <div className="contact-field">
+                    <label htmlFor="contact-message">Your message</label>
+                    <textarea
+                      id="contact-message"
+                      name="message"
+                      rows="5"
+                      placeholder="Tell me a little about it..."
+                      required
+                    />
+                  </div>
+                  <button
+                    disabled={state.submitting}
+                    className="contact-submit"
+                    type="submit"
+                  >
+                    {state.submitting ? "Sending..." : "Send message"}
+                    <span aria-hidden="true">-&gt;</span>
+                  </button>
+                </form>
+              </>
+            )}
           </div>
 
           <span className="contact-divider" aria-hidden="true" />

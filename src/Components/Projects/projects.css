@@ -5,7 +5,7 @@
   --projects-muted: var(--theme-muted);
   padding: clamp(88px, 11vw, 138px) 0;
   background:
-    url("../../assets/images/abstract-hexagons.svg") right center / cover no-repeat,
+    url("../../assets/images/abstract-hexagons-projects.svg") right center / cover no-repeat,
     radial-gradient(ellipse at 92% 50%, rgb(var(--theme-accent-rgb) / 22%), transparent 34%),
     var(--projects-night);
   color: var(--projects-cream);
