@@ -3,12 +3,17 @@
   --projects-forest: var(--theme-accent);
   --projects-cream: var(--theme-fg);
   --projects-muted: var(--theme-muted);
+  --projects-pattern: url("../../assets/images/abstract-hexagons-projects-dark.svg");
   padding: clamp(88px, 11vw, 138px) 0;
   background:
-    url("../../assets/images/abstract-hexagons-projects.svg") right center / cover no-repeat,
+    var(--projects-pattern) right center / cover no-repeat,
     radial-gradient(ellipse at 92% 50%, rgb(var(--theme-accent-rgb) / 22%), transparent 34%),
     var(--projects-night);
   color: var(--projects-cream);
+}
+
+html[data-theme="light"] .projects-section {
+  --projects-pattern: url("../../assets/images/abstract-hexagons-projects.svg");
 }
 
 .projects-shell {

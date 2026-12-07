@@ -12,7 +12,7 @@ const navigationLinks = [
 const Home = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("hero");
-  const [isLightMode, setIsLightMode] = useState(false);
+  const [isLightMode, setIsLightMode] = useState(true);
 
   useEffect(() => {
     document.documentElement.dataset.theme = isLightMode ? "light" : "dark";
