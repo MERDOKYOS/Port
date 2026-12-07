@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const projects = [
   {
@@ -28,14 +28,35 @@ const projects = [
 ];
 
 const Projects = () => {
+  const sectionRef = useRef(null);
+  const [isVisible, setIsVisible] = useState(
+    () => typeof IntersectionObserver === "undefined",
+  );
   const [selectedProjectIndex, setSelectedProjectIndex] = useState(0);
   const selectedProject = projects[selectedProjectIndex];
 
+  useEffect(() => {
+    const section = sectionRef.current;
+
+    if (!section || !("IntersectionObserver" in window)) {
+      return undefined;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => setIsVisible(entry.isIntersecting),
+      { threshold: 0.08 },
+    );
+
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <section
-      className="projects-section"
+      className={`projects-section${isVisible ? " is-visible" : ""}`}
       id="project"
       aria-labelledby="projects-title"
+      ref={sectionRef}
     >
       <div className="projects-shell">
         <div className="projects-heading">

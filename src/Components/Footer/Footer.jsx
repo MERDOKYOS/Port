@@ -1,3 +1,5 @@
+import { useEffect, useRef, useState } from "react";
+
 const footerLinks = [
   { label: "About", href: "#about" },
   { label: "Projects", href: "#project" },
@@ -24,10 +26,33 @@ const socialLinks = [
 ];
 
 const Footer = () => {
+  const footerRef = useRef(null);
+  const [isVisible, setIsVisible] = useState(
+    () => typeof IntersectionObserver === "undefined",
+  );
   const year = new Date().getFullYear();
 
+  useEffect(() => {
+    const footer = footerRef.current;
+
+    if (!footer || !("IntersectionObserver" in window)) {
+      return undefined;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => setIsVisible(entry.isIntersecting),
+      { threshold: 0.1 },
+    );
+
+    observer.observe(footer);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <footer className="site-footer">
+    <footer
+      className={`site-footer${isVisible ? " is-visible" : ""}`}
+      ref={footerRef}
+    >
       <div className="footer-shell">
         <div className="footer-main">
           <div className="footer-intro">
@@ -85,3 +110,4 @@ const Footer = () => {
 };
 
 export default Footer;
+

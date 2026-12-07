@@ -12,6 +12,11 @@ const navigationLinks = [
 const Home = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("hero");
+  const [isLightMode, setIsLightMode] = useState(false);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = isLightMode ? "light" : "dark";
+  }, [isLightMode]);
 
   useEffect(() => {
     if (!isMenuOpen) {
@@ -68,9 +73,45 @@ const Home = () => {
   return (
     <>
       <header className="site-header">
-        <a className="brand" href="#hero" aria-label="Merdokyos Semeneh, home">
-          <span className="brand-mark">MS</span>
-        </a>
+        <div className="header-brand-group">
+          <a className="brand" href="#hero" aria-label="Merdokyos Semeneh, home">
+            <span className="brand-mark">MS</span>
+          </a>
+          <button
+            className="theme-toggle"
+            type="button"
+            aria-label={`Switch to ${isLightMode ? "dark" : "light"} mode`}
+            aria-pressed={isLightMode}
+            onClick={() => setIsLightMode((lightMode) => !lightMode)}
+          >
+            {isLightMode ? (
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.7"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M20.2 15.4A8.3 8.3 0 0 1 8.6 3.8 8.4 8.4 0 1 0 20.2 15.4Z" />
+              </svg>
+            ) : (
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.7"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
+              </svg>
+            )}
+          </button>
+        </div>
 
         <button
           className={`menu-toggle${isMenuOpen ? " is-open" : ""}`}
