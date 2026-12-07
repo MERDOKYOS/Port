@@ -7,13 +7,36 @@
   overflow: hidden;
   padding: clamp(88px, 11vw, 138px) 0;
   background:
-    url("../../assets/images/abstract-hexagons.svg") left center / cover no-repeat,
-    radial-gradient(ellipse at 8% 68%, rgb(var(--theme-accent-rgb) / 18%), transparent 34%),
+    radial-gradient(ellipse at 8% 68%, var(--theme-abstract-soft), transparent 34%),
     var(--services-night);
   color: var(--services-cream);
 }
 
+.services-section::before {
+  position: absolute;
+  z-index: 0;
+  inset: 0 0 0 auto;
+  width: min(68%, 980px);
+  background:
+    repeating-linear-gradient(
+      135deg,
+      transparent 0 34px,
+      var(--theme-abstract-line) 34px 35px
+    ),
+    linear-gradient(
+      135deg,
+      transparent 36%,
+      var(--theme-abstract-fill) 36.2% 55%,
+      transparent 55.2%
+    );
+  clip-path: polygon(33% 0, 100% 0, 100% 100%, 0 100%);
+  content: "";
+  pointer-events: none;
+}
+
 .services-shell {
+  position: relative;
+  z-index: 1;
   width: min(1160px, calc(100% - 96px));
   margin: 0 auto;
 }
@@ -317,8 +340,11 @@
 @media (max-width: 560px) {
   .services-section {
     padding: 76px 0;
-    background-position: left center, center;
-    background-size: auto 100%, auto;
+  }
+
+  .services-section::before {
+    width: 100%;
+    opacity: 0.84;
   }
 
   .services-shell {
