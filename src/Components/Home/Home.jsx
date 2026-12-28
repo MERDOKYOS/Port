@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import hero from "../../assets/images/merde.png";
+import cv from "../../assets/Merdokyos CV.pdf";
 
 const navigationLinks = [
   { label: "Home", sectionId: "hero" },
@@ -177,11 +178,7 @@ const Home = () => {
                   Explore my work
                   <span className="button-arrow" aria-hidden="true" />
                 </a>
-                <a
-                  className="button button-secondary"
-                  href="../../assets/Merdokyos CV.pdf"
-                  download
-                >
+                <a className="button button-secondary" href={cv} download>
                   Download CV
                   <span className="download-icon" aria-hidden="true" />
                 </a>
