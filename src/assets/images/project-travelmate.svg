@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" fill="none">
+  <rect width="1200" height="800" fill="#e8f0ee"/>
+  <circle cx="1025" cy="124" r="150" fill="#d2e7df"/>
+  <circle cx="107" cy="697" r="185" fill="#d4e4e6"/>
+  <rect x="97" y="48" width="1006" height="704" rx="24" fill="#fffdf7"/>
+  <rect x="97" y="48" width="1006" height="72" rx="24" fill="#ffffff"/>
+  <path d="M98 120h1004" stroke="#e7ece9"/>
+  <rect x="136" y="68" width="34" height="34" rx="11" fill="#194737"/>
+  <path d="M144 86h18m-9-9v18" stroke="#f3ebd6" stroke-width="2.5" stroke-linecap="round"/>
+  <text x="182" y="92" fill="#183f32" font-family="Arial, sans-serif" font-size="20" font-weight="700">TravelMate</text>
+  <text x="741" y="91" fill="#63786f" font-family="Arial, sans-serif" font-size="14">The Journey</text>
+  <text x="859" y="91" fill="#63786f" font-family="Arial, sans-serif" font-size="14">About</text>
+  <rect x="953" y="65" width="112" height="40" rx="10" fill="#194737"/>
+  <text x="980" y="91" fill="#ffffff" font-family="Arial, sans-serif" font-size="13" font-weight="600">Get started</text>
+  <rect x="136" y="158" width="210" height="30" rx="15" fill="#e9f2ec"/>
+  <circle cx="154" cy="173" r="4" fill="#36785b"/>
+  <text x="168" y="178" fill="#36785b" font-family="Arial, sans-serif" font-size="12" font-weight="600">INTERCITY DELIVERY IN ETHIOPIA</text>
+  <text x="136" y="248" fill="#173e31" font-family="Arial, sans-serif" font-size="39" font-weight="700">Your package can travel</text>
+  <text x="136" y="297" fill="#173e31" font-family="Arial, sans-serif" font-size="39" font-weight="700">with someone already</text>
+  <text x="136" y="346" fill="#173e31" font-family="Arial, sans-serif" font-size="39" font-weight="700">on the way.</text>
+  <text x="136" y="387" fill="#71847b" font-family="Arial, sans-serif" font-size="15">Senders meet travelers heading their way to arrange</text>
+  <text x="136" y="411" fill="#71847b" font-family="Arial, sans-serif" font-size="15">a convenient delivery between cities.</text>
+  <rect x="136" y="446" width="144" height="48" rx="10" fill="#194737"/>
+  <text x="160" y="476" fill="#ffffff" font-family="Arial, sans-serif" font-size="13" font-weight="600">Send a package</text>
+  <rect x="294" y="446" width="167" height="48" rx="10" fill="#ffffff" stroke="#d8e2dc"/>
+  <text x="316" y="476" fill="#294b3c" font-family="Arial, sans-serif" font-size="13" font-weight="600">Earn while traveling</text>
+  <rect x="686" y="174" width="350" height="356" rx="22" fill="#e8f1ec"/>
+  <path d="M732 409c42-79 84-59 130-132 36-56 68-72 105-37 25 24 31 70 84 54" stroke="#78a88a" stroke-width="5" stroke-linecap="round" stroke-dasharray="8 12"/>
+  <circle cx="741" cy="402" r="20" fill="#ffffff"/>
+  <circle cx="741" cy="402" r="8" fill="#36785b"/>
+  <circle cx="1049" cy="295" r="20" fill="#ffffff"/>
+  <path d="m1041 295 6 6 11-13" stroke="#36785b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M785 363c0-24 19-43 43-43s43 19 43 43c0 34-43 75-43 75s-43-41-43-75z" fill="#ffffff"/>
+  <circle cx="828" cy="361" r="13" fill="#d6e8de"/>
+  <rect x="850" y="470" width="146" height="38" rx="11" fill="#ffffff"/>
+  <rect x="868" y="483" width="12" height="12" rx="3" fill="#d7a45b"/>
+  <text x="889" y="493" fill="#406153" font-family="Arial, sans-serif" font-size="11" font-weight="600">A shared journey</text>
+  <rect x="700" y="555" width="324" height="112" rx="15" fill="#ffffff" stroke="#e3eae5"/>
+  <circle cx="740" cy="611" r="24" fill="#e8f1ec"/>
+  <path d="M730 615c0-8 5-13 11-13s11 5 11 13m-11-17a6 6 0 1 0 0-12 6 6 0 0 0 0 12" stroke="#36785b" stroke-width="2" stroke-linecap="round"/>
+  <text x="778" y="597" fill="#87978e" font-family="Arial, sans-serif" font-size="11">TRAVELER MATCH</text>
+  <text x="778" y="622" fill="#244b3a" font-family="Arial, sans-serif" font-size="16" font-weight="700">Addis Ababa → Hawassa</text>
+  <text x="778" y="644" fill="#87978e" font-family="Arial, sans-serif" font-size="12">A route already on the way</text>
+</svg>

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" fill="none">
+  <rect width="1200" height="800" fill="#e9eee8"/>
+  <rect x="34" y="34" width="1132" height="732" rx="18" fill="#fffdf7"/>
+  <rect x="34" y="34" width="230" height="732" rx="18" fill="#123d2a"/>
+  <path d="M246 52v696" stroke="#dce4dc"/>
+  <rect x="62" y="66" width="36" height="36" rx="10" fill="#e9eee8"/>
+  <path d="M71 84h18M80 75v18" stroke="#1a422f" stroke-width="4" stroke-linecap="round"/>
+  <text x="110" y="91" fill="#fffdf7" font-family="Arial, sans-serif" font-size="21" font-weight="700">Maintena</text>
+  <rect x="56" y="145" width="184" height="45" rx="9" fill="#f3ebd6" fill-opacity=".14"/>
+  <circle cx="78" cy="168" r="7" fill="#d9e8d8"/>
+  <text x="96" y="174" fill="#fffdf7" font-family="Arial, sans-serif" font-size="14">Overview</text>
+  <circle cx="78" cy="226" r="7" stroke="#b8cdbb" stroke-width="2"/>
+  <text x="96" y="231" fill="#b8cdbb" font-family="Arial, sans-serif" font-size="14">Maintenance</text>
+  <circle cx="78" cy="284" r="7" stroke="#b8cdbb" stroke-width="2"/>
+  <text x="96" y="289" fill="#b8cdbb" font-family="Arial, sans-serif" font-size="14">Locations</text>
+  <circle cx="78" cy="342" r="7" stroke="#b8cdbb" stroke-width="2"/>
+  <text x="96" y="347" fill="#b8cdbb" font-family="Arial, sans-serif" font-size="14">Reports</text>
+  <text x="304" y="104" fill="#234533" font-family="Arial, sans-serif" font-size="28" font-weight="700">Campus facilities</text>
+  <text x="304" y="135" fill="#718176" font-family="Arial, sans-serif" font-size="15">Report issues and follow maintenance progress</text>
+  <rect x="304" y="170" width="258" height="118" rx="12" fill="#f2f5ef" stroke="#e0e7de"/>
+  <circle cx="340" cy="208" r="17" fill="#dce9d8"/>
+  <path d="M340 199v18M331 208h18" stroke="#2e704c" stroke-width="3" stroke-linecap="round"/>
+  <text x="372" y="211" fill="#718176" font-family="Arial, sans-serif" font-size="14">Open requests</text>
+  <text x="328" y="263" fill="#173c29" font-family="Arial, sans-serif" font-size="30" font-weight="700">12</text>
+  <rect x="580" y="170" width="258" height="118" rx="12" fill="#f2f5ef" stroke="#e0e7de"/>
+  <circle cx="616" cy="208" r="17" fill="#f5e8ca"/>
+  <path d="M609 208h14M616 201v14" stroke="#98743a" stroke-width="2.5" stroke-linecap="round"/>
+  <text x="648" y="211" fill="#718176" font-family="Arial, sans-serif" font-size="14">In progress</text>
+  <text x="604" y="263" fill="#173c29" font-family="Arial, sans-serif" font-size="30" font-weight="700">04</text>
+  <rect x="856" y="170" width="276" height="118" rx="12" fill="#f2f5ef" stroke="#e0e7de"/>
+  <circle cx="892" cy="208" r="17" fill="#dce9d8"/>
+  <path d="m885 208 5 5 10-11" stroke="#2e704c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="924" y="211" fill="#718176" font-family="Arial, sans-serif" font-size="14">Resolved</text>
+  <text x="880" y="263" fill="#173c29" font-family="Arial, sans-serif" font-size="30" font-weight="700">28</text>
+  <text x="304" y="350" fill="#234533" font-family="Arial, sans-serif" font-size="19" font-weight="700">Recent maintenance reports</text>
+  <rect x="304" y="374" width="828" height="66" rx="9" fill="#f7f8f4"/>
+  <circle cx="337" cy="407" r="13" fill="#f5e8ca"/>
+  <path d="M337 399v9l6 3" stroke="#98743a" stroke-width="2" stroke-linecap="round"/>
+  <text x="365" y="403" fill="#234533" font-family="Arial, sans-serif" font-size="15" font-weight="600">Classroom lighting</text>
+  <text x="365" y="423" fill="#879288" font-family="Arial, sans-serif" font-size="12">Science building · Electrical</text>
+  <rect x="1000" y="393" width="105" height="27" rx="13" fill="#f5e8ca"/>
+  <text x="1020" y="411" fill="#886b34" font-family="Arial, sans-serif" font-size="11" font-weight="600">In progress</text>
+  <rect x="304" y="452" width="828" height="66" rx="9" fill="#f7f8f4"/>
+  <circle cx="337" cy="485" r="13" fill="#e4ece1"/>
+  <path d="m331 485 4 4 8-9" stroke="#2e704c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="365" y="481" fill="#234533" font-family="Arial, sans-serif" font-size="15" font-weight="600">Leaking water tap</text>
+  <text x="365" y="501" fill="#879288" font-family="Arial, sans-serif" font-size="12">Student center · Plumbing</text>
+  <rect x="1000" y="471" width="105" height="27" rx="13" fill="#e4ece1"/>
+  <text x="1020" y="489" fill="#326442" font-family="Arial, sans-serif" font-size="11" font-weight="600">Resolved</text>
+  <rect x="304" y="530" width="828" height="66" rx="9" fill="#f7f8f4"/>
+  <circle cx="337" cy="563" r="13" fill="#f6e2dd"/>
+  <path d="M337 556v8m0 4v.5" stroke="#a85645" stroke-width="2.4" stroke-linecap="round"/>
+  <text x="365" y="559" fill="#234533" font-family="Arial, sans-serif" font-size="15" font-weight="600">Broken window latch</text>
+  <text x="365" y="579" fill="#879288" font-family="Arial, sans-serif" font-size="12">Library · General repair</text>
+  <rect x="1000" y="549" width="105" height="27" rx="13" fill="#f6e2dd"/>
+  <text x="1018" y="567" fill="#a85645" font-family="Arial, sans-serif" font-size="11" font-weight="600">New report</text>
+</svg>

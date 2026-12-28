@@ -103,9 +103,7 @@ a:focus-visible {
   --color-cream: var(--theme-fg);
   --color-muted: var(--theme-muted);
   min-height: 100vh;
-  background:
-    radial-gradient(ellipse at 78% 45%, var(--theme-glow), transparent 36%),
-    var(--color-night);
+  background: var(--color-night);
   color: var(--color-cream);
 }
 
@@ -252,23 +250,6 @@ a:focus-visible {
   gap: clamp(48px, 8vw, 112px);
   margin: 0 auto;
   padding: 68px 0 84px;
-}
-
-.hero-section::before {
-  position: absolute;
-  z-index: 0;
-  top: 5%;
-  right: -8%;
-  width: min(72%, 820px);
-  height: 92%;
-  border-radius: 48%;
-  background:
-    radial-gradient(ellipse at 68% 32%, var(--theme-abstract-fill), transparent 40%),
-    radial-gradient(ellipse at 54% 60%, var(--theme-abstract-line), transparent 54%),
-    radial-gradient(ellipse at 43% 46%, var(--theme-abstract-soft), transparent 70%);
-  filter: blur(22px);
-  content: "";
-  pointer-events: none;
 }
 
 .hero-copy {
@@ -720,14 +701,6 @@ a:focus-visible {
     padding: 92px 0 62px;
   }
 
-  .hero-section::before {
-    top: 47%;
-    right: -20%;
-    width: 112%;
-    height: 48%;
-    filter: blur(19px);
-  }
-
   .hero-copy {
     padding-bottom: 0;
   }
@@ -738,7 +711,7 @@ a:focus-visible {
   }
 
   .hero-copy h1 {
-    font-size: clamp(44px, 12vw, 70px);
+    font-size: clamp(38px, 10.5vw, 58px);
   }
 
   .hero-intro {
@@ -763,7 +736,7 @@ a:focus-visible {
   }
 
   .hero-copy h1 {
-    font-size: 42px;
+    font-size: 36px;
   }
 
   .hero-actions {

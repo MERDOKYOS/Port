@@ -1,29 +1,32 @@
 import { useEffect, useRef, useState } from "react";
+import maintenaPreview from "../../assets/images/project-maintena.svg";
+import weatherPreview from "../../assets/images/project-weather.svg";
+import travelMatePreview from "../../assets/images/project-travelmate.svg";
 
 const projects = [
   {
-    title: "Project One",
-    image: "https://picsum.photos/seed/portfolio-project-01/1200/800",
-    githubUrl: "",
-    demoUrl: "",
+    title: "Maintena",
+    image: maintenaPreview,
+    githubUrl: "https://github.com/MERDOKYOS/Maintena",
+    demoUrl: "https://maintena-rho.vercel.app/",
     description:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc vitae sem at justo feugiat tincidunt. Integer feugiat, neque sed gravida interdum, arcu nisi placerat erat.",
+      "A university facilities platform for reporting campus maintenance issues and helping teams manage them through resolution.",
   },
   {
-    title: "Project Two",
-    image: "https://picsum.photos/seed/portfolio-project-02/1200/800",
-    githubUrl: "",
-    demoUrl: "",
+    title: "Weather",
+    image: weatherPreview,
+    githubUrl: "https://github.com/MERDOKYOS/Weather",
+    demoUrl: "https://weather-zeta-ecru-27.vercel.app/",
     description:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent commodo, arcu a sodales blandit, ligula nibh luctus justo, vitae tempus erat lorem non urna.",
+      "A weather app for searching cities and viewing current conditions, hourly updates, and multi-day forecasts with weather-aware visuals.",
   },
   {
-    title: "Project Three",
-    image: "https://picsum.photos/seed/portfolio-project-03/1200/800",
-    githubUrl: "",
-    demoUrl: "",
+    title: "TravelMate",
+    image: travelMatePreview,
+    githubUrl: "https://github.com/MERDOKYOS/TravelMate",
+    demoUrl: "https://travel-mate-pied.vercel.app/",
     description:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec non turpis sed erat porttitor malesuada. Sed euismod, lorem id ultrices tristique, justo metus.",
+      "A peer-to-peer delivery platform connecting people sending packages between Ethiopian cities with travelers already heading that way.",
   },
 ];
 

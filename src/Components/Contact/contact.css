@@ -5,10 +5,7 @@
   --contact-muted: var(--theme-muted);
   position: relative;
   padding: clamp(88px, 11vw, 138px) 0;
-  background:
-    url("../../assets/images/abstract-hexagons-contact.svg") right center / cover no-repeat,
-    radial-gradient(ellipse at 86% 38%, rgb(var(--theme-accent-rgb) / 18%), transparent 36%),
-    var(--contact-night);
+  background: var(--contact-night);
   color: var(--contact-cream);
 }
 
