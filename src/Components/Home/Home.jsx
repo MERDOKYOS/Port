@@ -179,7 +179,7 @@ const Home = () => {
                 </a>
                 <a
                   className="button button-secondary"
-                  href="/Merdokyos-Semeneh-CV.pdf"
+                  href="../../assets/Merdokyos CV.pdf"
                   download
                 >
                   Download CV
