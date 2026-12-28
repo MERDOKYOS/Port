@@ -178,7 +178,11 @@ const Home = () => {
                   Explore my work
                   <span className="button-arrow" aria-hidden="true" />
                 </a>
-                <a className="button button-secondary" href={cv} download>
+                <a
+                  className="button button-secondary"
+                  href={cv}
+                  download="Merdokyos-Semeneh-CV.pdf"
+                >
                   Download CV
                   <span className="download-icon" aria-hidden="true" />
                 </a>
